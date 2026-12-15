@@ -1,2 +1,6 @@
 node_modules/
 .wasp/
+
+# Novus build tracking: private build manifest and generated build ID module.
+.pendo-build/
+src/pendo-build.js

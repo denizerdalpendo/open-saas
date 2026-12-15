@@ -5,6 +5,12 @@
     ".wasp/out/*",
     ".wasp/out/sdk/wasp"
   ],
+  "scripts": {
+    "build:tracked": "npm run pendo:build:create && wasp build && npm run pendo:build:register",
+    "deploy:fly:tracked": "npm run pendo:build:create && wasp deploy fly deploy && npm run pendo:build:register",
+    "pendo:build:create": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js",
+    "pendo:build:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=2dedd964-333f-4d25-bf6a-53dd192c2cfb --env=io --endpoint=https://data.pendo-dev.pendo-dev.com"
+  },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.523.0",
     "@aws-sdk/s3-presigned-post": "^3.750.0",
@@ -48,6 +54,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "8.3.1",
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.354.1.tgz",
     "@tailwindcss/vite": "^4.1.18",
     "@types/express": "^5.0.0",
     "@types/react": "^19.2.7",

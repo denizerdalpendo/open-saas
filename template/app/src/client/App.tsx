@@ -11,6 +11,15 @@ import {
 } from "./components/NavBar/constants";
 import CookieConsentBanner from "./components/cookie-consent/Banner";
 
+// Novus build ID, bundled at build time from the module that
+// `npm run pendo:build:create` generates. It's undefined when that step
+// hasn't run (for example, during `wasp start`).
+const pendoBuildModules = import.meta.glob<{ buildId: string }>(
+  "../pendo-build.js",
+  { eager: true },
+);
+const pendoBuildId = Object.values(pendoBuildModules)[0]?.buildId;
+
 /**
  * use this component to wrap all child components
  * this is useful for templates, themes, and context
@@ -51,18 +60,19 @@ export default function App() {
 
   // Initialize Pendo with anonymous ID on app load
   useEffect(() => {
-    if (typeof window !== 'undefined' && (window as any).pendo) {
+    if (typeof window !== "undefined" && (window as any).pendo) {
       (window as any).pendo.initialize({
+        buildId: pendoBuildId,
         visitor: {
-          id: 'ANONYMOUS_VISITOR_ID'
-        }
+          id: "ANONYMOUS_VISITOR_ID",
+        },
       });
     }
   }, []);
 
   // Identify with actual user data once authenticated
   useEffect(() => {
-    if (user && typeof window !== 'undefined' && (window as any).pendo) {
+    if (user && typeof window !== "undefined" && (window as any).pendo) {
       (window as any).pendo.identify({
         visitor: {
           id: user.id,
@@ -71,11 +81,11 @@ export default function App() {
 
           // Selectively include important visitor metadata fields
           is_admin: user.isAdmin,
-          subscription_plan: user.subscriptionPlan || 'free',
-          subscription_status: user.subscriptionStatus || 'none',
+          subscription_plan: user.subscriptionPlan || "free",
+          subscription_status: user.subscriptionStatus || "none",
           credits: user.credits,
           created_at: user.createdAt?.toISOString(),
-        }
+        },
       });
     }
   }, [user]);
@@ -90,7 +100,7 @@ export default function App() {
             {shouldDisplayAppNavBar && (
               <NavBar navigationItems={navigationItems} />
             )}
-            <div className="mx-auto max-w-(--breakpoint-2xl)">
+            <div className="max-w-(--breakpoint-2xl) mx-auto">
               <Outlet />
             </div>
           </>
