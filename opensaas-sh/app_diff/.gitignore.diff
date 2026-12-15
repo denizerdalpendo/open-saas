@@ -1,8 +1,9 @@
 --- template/app/.gitignore
 +++ opensaas-sh/app/.gitignore
-@@ -1,2 +1,20 @@
- node_modules/
- .wasp/
+@@ -4,3 +4,21 @@
+ # Novus build tracking: private build manifest and generated build ID module.
+ .pendo-build/
+ src/pendo-build.js
 +
 +.env
 +.env.*

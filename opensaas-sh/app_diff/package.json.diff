@@ -1,17 +1,17 @@
 --- template/app/package.json
 +++ opensaas-sh/app/package.json
-@@ -5,14 +5,17 @@
-     ".wasp/out/*",
-     ".wasp/out/sdk/wasp"
+@@ -7,7 +7,10 @@
    ],
-+  "scripts": {
+   "scripts": {
+     "build:tracked": "npm run pendo:build:create && wasp build && npm run pendo:build:register",
 +    "deploy": "REACT_APP_GOOGLE_ANALYTICS_ID=G-H3LSJCK95H wasp deploy fly deploy",
+     "deploy:fly:tracked": "npm run pendo:build:create && wasp deploy fly deploy && npm run pendo:build:register",
 +    "env:pull": "npx dotenv-vault@latest pull development .env.server",
-+    "env:push": "npx dotenv-vault@latest push development .env.server"
-+  },
-   "dependencies": {
-     "@aws-sdk/client-s3": "^3.523.0",
-     "@aws-sdk/s3-presigned-post": "^3.750.0",
++    "env:push": "npx dotenv-vault@latest push development .env.server",
+     "pendo:build:create": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js",
+     "pendo:build:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=2dedd964-333f-4d25-bf6a-53dd192c2cfb --env=io --endpoint=https://data.pendo-dev.pendo-dev.com"
+   },
+@@ -17,8 +20,6 @@
      "@aws-sdk/s3-request-presigner": "^3.523.0",
      "@google-analytics/data": "4.1.0",
      "@hookform/resolvers": "^5.1.1",
@@ -20,7 +20,7 @@
      "@radix-ui/react-accordion": "^1.2.11",
      "@radix-ui/react-avatar": "^1.1.10",
      "@radix-ui/react-checkbox": "^1.3.2",
-@@ -38,6 +41,7 @@
+@@ -44,6 +45,7 @@
      "react-apexcharts": "1.4.1",
      "react-dom": "^19.2.1",
      "react-hook-form": "^7.60.0",
